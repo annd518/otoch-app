@@ -1,32 +1,30 @@
 # OTOCH synthetic-data STAGING on Render (Singapore) — docs/release/l1-1-release-6-10.md §2.
 #
-# Applying this Blueprint creates PAID resources. Do it only after the owner approves the
-# plans and price shown in the Render dashboard. Nothing here is a secret: values marked
+# Costs nothing: Render free web instance + Neon free Postgres (project otoch-staging,
+# AWS Singapore), so staging needs no card. Nothing here is a secret: values marked
 # `sync: false` are typed into the Render dashboard, generated ones never leave Render.
+#
+# Free-instance limits, acceptable for staging only:
+# - it sleeps after 15 min without traffic; the next request waits ~1 min (wake + migrate);
+# - the dispatch loop does not run while asleep;
+# - free instances have no pre-deploy step, so migrations run at container start.
+# For production switch `plan` to a paid instance and move the migration back to
+# `preDeployCommand` (then dockerCommand can be dropped).
 #
 # Same settings as docker-compose.staging-test.yml (APP_ENV=staging-test, mock SMS/QPay,
 # private S3-compatible bucket). Synthetic data only — never real patients or customers.
-databases:
-  - name: otoch-staging-db
-    region: singapore
-    plan: 0.5c-1g # smallest paid Postgres in the Blueprint spec; check the price before applying
-    postgresMajorVersion: "17"
-    databaseName: otoch_staging
-    user: otoch
-    ipAllowList: [] # reachable only from Render services in the same account
-
 services:
   - type: web
     name: otoch-staging-api
     runtime: docker
     region: singapore
-    plan: 0.5c-512mb # smallest paid web plan (free instances sleep); check the price before applying
+    plan: free
     dockerfilePath: ./server/Dockerfile
     dockerContext: ./server
     healthCheckPath: /api/health
-    # Committed migrations only (never db push / migrate reset). The CLI version matches
-    # server/package-lock.json.
-    preDeployCommand: npx --yes prisma@6.18.0 migrate deploy --schema prisma/schema.prisma
+    # Committed migrations only (never db push / migrate reset), then the API. The CLI
+    # version matches server/package-lock.json.
+    dockerCommand: sh -c "npx --yes prisma@6.18.0 migrate deploy --schema prisma/schema.prisma && exec node dist/index.js"
     autoDeployTrigger: off # deploy deliberately after tests pass on main
     envVars:
       - key: NODE_ENV
@@ -36,9 +34,7 @@ services:
       - key: TRUST_PROXY
         value: "1" # Render's load balancer: real client IPs for OTP rate limits
       - key: DATABASE_URL
-        fromDatabase:
-          name: otoch-staging-db
-          property: connectionString
+        sync: false # Neon → Connect, connection pooling OFF (Prisma migrate needs a direct connection)
       - key: JWT_SECRET
         generateValue: true
       - key: QPAY_CALLBACK_SECRET
