@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 import MapView, { Polygon, type Details, type Region } from "react-native-maps";
-import { MapPin } from "lucide-react-native";
+import { Layers, MapPin } from "lucide-react-native";
 
 import { Button, Copy } from "@/components/ui";
 import { theme as t } from "@/design/theme";
@@ -38,6 +38,9 @@ export function LocationPicker({
 }) {
   const selected = zones.find((z) => z.id === selectedZoneId) ?? null;
   const [region] = useState(() => initialRegion(value, selected?.bounds));
+  // Apple Maps has little street detail in Ulaanbaatar; satellite imagery (with
+  // labels: "hybrid") lets people recognise their own building.
+  const [satellite, setSatellite] = useState(false);
   const touched = useRef(false);
   // Map centre right now (the pin tip), whether or not a gesture was detected
   const center = useRef<LatLng>({ lat: region.latitude, lng: region.longitude });
@@ -69,6 +72,7 @@ export function LocationPicker({
         <MapView
           style={StyleSheet.absoluteFill}
           initialRegion={region}
+          mapType={satellite ? "hybrid" : "standard"}
           onRegionChangeComplete={onRegionChangeComplete}
           onPanDrag={() => {
             touched.current = true;
@@ -99,6 +103,20 @@ export function LocationPicker({
         <View pointerEvents="none" style={styles.pin}>
           <MapPin size={40} color={t.color.error} fill={t.color.background} />
         </View>
+        <Pressable
+          onPress={() => setSatellite((s) => !s)}
+          accessibilityRole="button"
+          accessibilityLabel={
+            satellite ? "Энгийн газрын зураг харуулах" : "Хиймэл дагуулын зураг харуулах"
+          }
+          hitSlop={8}
+          style={({ pressed }) => [styles.layerToggle, pressed && { opacity: 0.8 }]}
+        >
+          <Layers size={18} color={t.color.brand} />
+          <Copy variant="caption" style={{ color: t.color.text }}>
+            {satellite ? "Газрын зураг" : "Хиймэл дагуул"}
+          </Copy>
+        </Pressable>
       </View>
       <Button
         title={hasPoint ? "Улаан тэмдгийн цэгээр шинэчлэх" : "Энэ цэгийг хаяг болгох"}
@@ -130,5 +148,19 @@ const styles = StyleSheet.create({
     top: "50%",
     marginLeft: -PIN / 2,
     marginTop: -PIN,
+  },
+  layerToggle: {
+    position: "absolute",
+    top: t.space[1],
+    right: t.space[1],
+    minHeight: 44,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: t.space[0],
+    paddingHorizontal: t.space[2],
+    borderRadius: t.radius.round,
+    backgroundColor: t.color.background,
+    borderWidth: 1,
+    borderColor: t.color.border,
   },
 });
