@@ -8,7 +8,11 @@
     "icon": "./assets/images/icon.png",
     "scheme": "otoch-nurse-app",
     "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "app.otoch.nurse"
+    },
     "android": {
+      "package": "app.otoch.nurse",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
