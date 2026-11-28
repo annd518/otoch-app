@@ -1,7 +1,8 @@
 {
   "expo": {
     "name": "OTOCH",
-    "slug": "App",
+    "slug": "otoch",
+    "owner": "nar-sarnii-gegee-llc",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -67,6 +68,11 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "f1259c83-52aa-442e-940b-c9509174873f"
+      }
     }
   }
 }

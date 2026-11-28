@@ -1,7 +1,8 @@
 {
   "expo": {
     "name": "Otoch-nurse-app",
-    "slug": "otoch-nurse-app",
+    "slug": "otoch-nurse",
+    "owner": "nar-sarnii-gegee-llc",
     "version": "0.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -73,6 +74,11 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "156c249b-a957-4710-8337-e18d7bc4d5f6"
+      }
     }
   }
 }
