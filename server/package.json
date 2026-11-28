@@ -8,6 +8,7 @@
   "main": "./src/index.ts",
   "scripts": {
     "start": "node ./dist/index.js",
+    "start:migrate": "npx --yes prisma@6.19.3 migrate deploy --schema prisma/schema.prisma && node ./dist/index.js",
     "dev": "nodemon",
     "dev:local": "node scripts/dev-local.mjs",
     "dev:docker": "docker compose -f ../docker-compose.yml up -d && node scripts/dev-local.mjs --external-db",

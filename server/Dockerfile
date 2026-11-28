@@ -31,6 +31,9 @@ COPY prisma/schema.prisma ./prisma/schema.prisma
 # Committed migrations, so a platform pre-deploy step can run `prisma migrate deploy`
 # from this image (render.yaml); the CLI is fetched at that step, not shipped.
 COPY prisma/migrations ./prisma/migrations
+# That CLI downloads its migration engine into node_modules/@prisma/engines at run time,
+# and the container runs as `node`, so that one folder must be writable by it.
+RUN mkdir -p node_modules/@prisma/engines && chown -R node:node node_modules/@prisma node_modules/.prisma
 # Private bucket probe for the deployed container (docs/release/l1-1-release-6-10.md)
 COPY scripts/storage-probe.cjs ./scripts/storage-probe.cjs
 USER node
