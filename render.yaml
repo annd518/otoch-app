@@ -22,9 +22,10 @@ services:
     dockerfilePath: ./server/Dockerfile
     dockerContext: ./server
     healthCheckPath: /api/health
-    # Committed migrations only (never db push / migrate reset), then the API. The CLI
-    # version matches server/package-lock.json.
-    dockerCommand: sh -c "npx --yes prisma@6.18.0 migrate deploy --schema prisma/schema.prisma && exec node dist/index.js"
+    # Committed migrations only (never db push / migrate reset), then the API: see the
+    # start:migrate script in server/package.json (its Prisma CLI version matches
+    # server/package-lock.json). No quotes here: Render does not parse them like a shell.
+    dockerCommand: npm run start:migrate
     autoDeployTrigger: off # deploy deliberately after tests pass on main
     envVars:
       - key: NODE_ENV
