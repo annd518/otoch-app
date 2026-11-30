@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "323625065716",
+    "project_id": "otoch-35f86",
+    "storage_bucket": "otoch-35f86.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:323625065716:android:fbbe27eee02a51144112a1",
+        "android_client_info": {
+          "package_name": "app.otoch"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCfRXNmw9caRouX5mKwMVTYNM2P7zqXGSM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:323625065716:android:6487fc35bb8770a04112a1",
+        "android_client_info": {
+          "package_name": "app.otoch.nurse"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCfRXNmw9caRouX5mKwMVTYNM2P7zqXGSM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
