@@ -19,8 +19,16 @@ function Invoke-Step([string]$title, [scriptblock]$body) {
 }
 
 try {
-  $url = Read-Secret "Neon DATABASE_URL (Connect, pooling OFF)"
-  if ($url -notmatch '^postgres(ql)?://' -or $url -match 'localhost|127\.0\.0\.1') { throw "Not a remote Postgres URL" }
+  # Paste into a secure prompt often fails in the VS Code terminal, so an empty answer
+  # reads the clipboard instead. The URL is extracted from whatever snippet was copied
+  # (psql '...', DATABASE_URL=..., or the bare URL).
+  $raw = Read-Secret "Neon DATABASE_URL (copy it, then just press Enter)"
+  if ([string]::IsNullOrWhiteSpace($raw)) { $raw = (Get-Clipboard -Raw) }
+  $m = [regex]::Match([string]$raw, "postgres(ql)?://[^\s'`"]+")
+  Remove-Variable raw
+  if (-not $m.Success) { throw "No postgresql:// URL found (copy it from Neon > Connect, then press Enter)" }
+  $url = $m.Value
+  if ($url -match 'localhost|127\.0\.0\.1') { throw "Not a remote Postgres URL" }
   if ($url -match '-pooler\.') { throw "Pooled URL: turn Connection pooling OFF in Neon and copy again" }
   $env:DATABASE_URL = $url -replace '&channel_binding=require', ''
   Remove-Variable url
@@ -45,6 +53,7 @@ try {
   }
   Write-Host ""
   Write-Host "Done. Add both tester phones to OTP_TEST_ACCOUNTS in Render." -ForegroundColor Green
+  Set-Clipboard -Value " " # do not leave the database password on the clipboard
 }
 catch {
   Write-Host "STOPPED: $($_.Exception.Message)" -ForegroundColor Red
