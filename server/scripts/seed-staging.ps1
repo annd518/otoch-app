@@ -39,7 +39,12 @@ try {
   $adminEmail = Read-Host "Admin email (staff web login)"
   $adminName = Read-Host "Admin name"
   $env:ADMIN_PASSWORD = Read-Secret "Admin password (12+ characters)"
-  $nursePhone = Read-Host "Tester NURSE phone (+976XXXXXXXX)"
+  # Accept "99000002", "+976 9900 0002", "976-99000002"...; normalise to +976XXXXXXXX
+  $digits = (Read-Host "Tester NURSE phone (8 digits, e.g. 99000002)") -replace '\D', ''
+  if ($digits.Length -eq 11 -and $digits.StartsWith('976')) { $digits = $digits.Substring(3) }
+  if ($digits -notmatch '^\d{8}$') { throw "Nurse phone must be 8 digits (got $($digits.Length))" }
+  $nursePhone = "+976$digits"
+  Write-Host "  nurse phone: $nursePhone"
   $nurseName = Read-Host "Tester nurse name"
 
   Invoke-Step "1/4 Service catalog + red-flag questions (fixtures)" { npx.cmd prisma db seed }
