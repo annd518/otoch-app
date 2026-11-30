@@ -4,6 +4,10 @@
   base = "wclient"
   command = "npm run build"
   publish = ".next"
+  # Free plan: every production build costs 15 of 300 monthly credits, and the site
+  # is paused when they run out. Skip the build (exit 0) unless the staff web or this
+  # file changed, so server- or app-only merges to main cost nothing. Runs in base.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../netlify.toml"
 
 # Not added automatically for this project (the first deploy uploaded .next as plain
 # files: "0 new function(s)", every page 404), so it is declared explicitly.
