@@ -23,8 +23,8 @@ try {
   # reads the clipboard instead. The URL is extracted from whatever snippet was copied
   # (psql '...', DATABASE_URL=..., or the bare URL).
   $raw = Read-Secret "Neon DATABASE_URL (copy it, then just press Enter)"
-  if ([string]::IsNullOrWhiteSpace($raw)) { $raw = (Get-Clipboard -Raw) }
   $m = [regex]::Match([string]$raw, "postgres(ql)?://[^\s'`"]+")
+  if (-not $m.Success) { $m = [regex]::Match([string](Get-Clipboard -Raw), "postgres(ql)?://[^\s'`"]+") }
   Remove-Variable raw
   if (-not $m.Success) { throw "No postgresql:// URL found (copy it from Neon > Connect, then press Enter)" }
   $url = $m.Value
