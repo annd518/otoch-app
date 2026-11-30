@@ -5,6 +5,11 @@
   command = "npm run build"
   publish = ".next"
 
+# Not added automatically for this project (the first deploy uploaded .next as plain
+# files: "0 new function(s)", every page 404), so it is declared explicitly.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
 [build.environment]
   NODE_VERSION = "22"
   # Browser-visible API root (inlined at build time). Staging API for now; point it at
