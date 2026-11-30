@@ -4,6 +4,8 @@
 # Asks for the Neon connection string, an admin password and the tester phone numbers.
 # Nothing is written to disk or printed; the variables are cleared at the end.
 # Safe to run again: every step is an upsert or an idempotent import.
+# -AdminOnly: only (re)set the admin account, e.g. a forgotten password.
+param([switch]$AdminOnly)
 $ErrorActionPreference = "Continue"
 Set-Location (Split-Path $PSScriptRoot -Parent)
 
@@ -39,6 +41,12 @@ try {
   $adminEmail = Read-Host "Admin email (staff web login)"
   $adminName = Read-Host "Admin name"
   $env:ADMIN_PASSWORD = Read-Secret "Admin password (12+ characters)"
+  if ($AdminOnly) {
+    Invoke-Step "Admin account" { npm.cmd run --silent admin:provision -- $adminEmail $adminName --role SUPER_ADMIN }
+    Write-Host "Done." -ForegroundColor Green
+    Set-Clipboard -Value " "
+    return
+  }
   # Accept "99000002", "+976 9900 0002", "976-99000002"...; normalise to +976XXXXXXXX
   $digits = (Read-Host "Tester NURSE phone (8 digits, e.g. 99000002)") -replace '\D', ''
   if ($digits.Length -eq 11 -and $digits.StartsWith('976')) { $digits = $digits.Substring(3) }
