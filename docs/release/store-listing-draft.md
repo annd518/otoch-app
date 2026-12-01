@@ -14,8 +14,8 @@
 | Keywords | 100 | сувилагч,гэрийн сувилагч,тарилга,дусал,шарх,асаргаа,ахмад настан,хэвтрийн,эрүүл мэнд (84) |
 | Category | — | Medical (үндсэн), Health & Fitness (туслах) |
 | Age rating | — | App Store Connect-ийн насны асуулгаар тодорхойлно ("Medical or treatment information" асуултад "Infrequent/Mild"-аас дээш гэж хариулах магадлалтай). Үр дүнг эзэмшигч шалгана |
-| Support URL | — | [https://...] |
-| Privacy Policy URL | — | [https://... нууцлалын бодлогын нийтийн хаяг] |
+| Support URL | — | https://admin.otoch.app/support |
+| Privacy Policy URL | — | https://admin.otoch.app/privacy |
 
 **Description:**
 
@@ -32,14 +32,14 @@
 >
 > Анхааруулга: ОТОЧ бол яаралтай тусламжийн үйлчилгээ биш. Амь насанд аюултай нөхцөлд 103 руу залгана уу.
 >
-> Нар Сарны Гэгээ ХХК
+> «Нар Сарны Гэгээ» ХХК
 
 **App Review Information → Sign-in required:**
 - Утасны дугаар: [OTP_TEST_ACCOUNTS-ийн review дугаар, +976XXXXXXXX]
 - Код: [6 оронтой тогтмол код]
 - Тайлбар: "Login is by phone number + SMS code. Use the number above and enter the fixed code; no SMS is sent to this test number. Payments run against QPay sandbox / test mode; no real money moves."
 
-**Export compliance:** апп зөвхөн HTTPS (стандарт шифрлэлт) ашигладаг бол `ITSAppUsesNonExemptEncryption = false`. [Эзэмшигч баталгаажуулна]
+**Export compliance:** апп зөвхөн HTTPS (стандарт шифрлэлт) ашигладаг тул `ITSAppUsesNonExemptEncryption = false`. Эзэмшигч 2026-12-01-нд баталсан. Хоёр аппын `app.json`-д `ios.config.usesNonExemptEncryption: false` гэж бичсэн.
 
 ### App Privacy ("nutrition label") — төсөл
 
@@ -67,7 +67,7 @@
 | Full description | 4000 | App Store-ийн Description-тэй ижил |
 | Category | — | Medical |
 | Contact email | — | [ ] |
-| Privacy policy | — | [https://...] |
+| Privacy policy | — | https://admin.otoch.app/privacy |
 
 **App content → App access:** "All or some functionality is restricted" → тест дугаар + код, App Store-тэй ижил тайлбар.
 
