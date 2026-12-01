@@ -9,7 +9,10 @@
     "scheme": "otoch-nurse-app",
     "userInterfaceStyle": "light",
     "ios": {
-      "bundleIdentifier": "app.otoch.nurse"
+      "bundleIdentifier": "app.otoch.nurse",
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "app.otoch.nurse",
