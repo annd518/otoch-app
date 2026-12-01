@@ -11,6 +11,8 @@ import { adminCancel } from "./adminCancel";
 import { adminPayouts } from "./adminPayouts";
 import { adminSettings } from "./adminSettings";
 import { adminAudit } from "./adminAudit";
+import { adminReports } from "./adminReports";
+import { adminDisputes } from "./adminDisputes";
 
 interface StaffRequest extends Request {
   user?: { userId: string; role: string; adminRole?: string | null };
@@ -53,6 +55,8 @@ adminRoutes.use("/payouts", adminPayouts);
 adminRoutes.use(adminCancel);
 adminRoutes.use(adminSettings);
 adminRoutes.use(adminAudit);
+adminRoutes.use(adminReports);
+adminRoutes.use(adminDisputes);
 
 const UB_OFFSET_MS = 8 * 3600000;
 /** Start of the Ulaanbaatar calendar day / month that contains `now`. */

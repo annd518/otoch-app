@@ -31,6 +31,9 @@ export const PERMISSIONS = {
   "catalog.view": ["SUPER_ADMIN", "OPS"], // catalog prices and settings
   "catalog.manage": ["SUPER_ADMIN"],
   "reports.view": ["SUPER_ADMIN", "OPS", "FINANCE"],
+  "disputes.view": ALL,
+  // open, note and decide disputes; a refund still needs orders.manage
+  "disputes.manage": ["SUPER_ADMIN", "OPS", "SUPPORT"],
   "staff.manage": ["SUPER_ADMIN"], // accounts and roles
   "audit.view": ["SUPER_ADMIN"],
   "legacy.manage": ["SUPER_ADMIN"], // the old Visit flow endpoints

@@ -93,6 +93,8 @@ export type ErrorCode =
   | "CHECKIN_TIME_WINDOW"
   | "RECORD_INCOMPLETE"
   | "RECORD_REQUIRED"
+  | "DISPUTE_NOT_FOUND"
+  | "DISPUTE_ALREADY_OPEN"
   | "INTERNAL_ERROR";
 
 export type FieldErrors = Record<string, string>;

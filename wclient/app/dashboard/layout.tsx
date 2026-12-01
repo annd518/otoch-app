@@ -28,11 +28,13 @@ const noSubscribe = () => () => {};
 // a string snapshot is stable between renders (getSessionUser builds a new object)
 const sessionSnapshot = () => JSON.stringify(getSessionUser());
 
+type Counts = { orders: number | null; applications: number | null; disputes: number | null };
+
 type NavItem = {
   href: string;
   title: string;
   icon: LucideIcon;
-  count?: "orders" | "applications";
+  count?: keyof Counts;
   // the page is not built yet: shown greyed out, not a link
   soon?: boolean;
   // shown only to back-office roles with this right (spec slide 109)
@@ -48,8 +50,8 @@ const NAV: NavItem[] = [
   { href: "/dashboard/admin/customers", title: "Үйлчлүүлэгч", icon: Users, perm: "customers.view" },
   { href: "/dashboard/admin/payouts", title: "Сувилагчийн төлбөр", icon: Wallet, perm: "money.view" },
   { href: "/dashboard/admin/catalog", title: "Каталог, үнэ", icon: Tag, perm: "catalog.view" },
-  { href: "#reports", title: "Тайлан", icon: BarChart3, soon: true },
-  { href: "#disputes", title: "Маргаан", icon: TriangleAlert, soon: true },
+  { href: "/dashboard/admin/reports", title: "Тайлан", icon: BarChart3, perm: "reports.view" },
+  { href: "/dashboard/admin/disputes", title: "Маргаан", icon: TriangleAlert, count: "disputes", perm: "disputes.view" },
   { href: "/dashboard/admin/settings", title: "Тохиргоо", icon: Settings, perm: "catalog.view" },
   { href: "/dashboard/admin/audit", title: "Аудит лог", icon: History, perm: "audit.view" },
 ];
@@ -74,7 +76,7 @@ function NavLinks({
   compact,
   access,
 }: {
-  counts: { orders: number | null; applications: number | null };
+  counts: Counts;
   isActive: (href: string) => boolean;
   compact?: boolean;
   access: AdminAccess | null | undefined;
@@ -159,10 +161,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const raw = useSyncExternalStore(noSubscribe, sessionSnapshot, () => "null");
   const userData = useMemo(() => JSON.parse(raw) as SessionUser | null, [raw]);
   const access = useAdminAccess(userData && canUseWeb(userData.role) ? userData.id : null);
-  const [counts, setCounts] = useState<{ orders: number | null; applications: number | null }>({
-    orders: null,
-    applications: null,
-  });
+  const [counts, setCounts] = useState<Counts>({ orders: null, applications: null, disputes: null });
 
   // A session from before the web became super-admin only (nurse, ...)
   useEffect(() => {
@@ -175,10 +174,15 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   const loadCounts = useCallback(async () => {
     // each number needs its own right; the menu works without them
-    const [board, summary] = await Promise.allSettled([api.get("/admin/board"), api.get("/admin/summary")]);
+    const [board, summary, disputes] = await Promise.allSettled([
+      api.get("/admin/board"),
+      api.get("/admin/summary"),
+      api.get("/admin/disputes/counts"),
+    ]);
     setCounts({
       orders: board.status === "fulfilled" ? board.value.data.data.kpis.active : null,
       applications: summary.status === "fulfilled" ? (summary.value.data.data.nurseApplications ?? 0) : null,
+      disputes: disputes.status === "fulfilled" ? disputes.value.data.data.open : null,
     });
   }, []);
 
