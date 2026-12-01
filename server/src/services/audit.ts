@@ -20,6 +20,10 @@ export const AUDIT_ACTIONS = {
   STAFF_CREATED: "Ажилтан нэмсэн",
   STAFF_UPDATED: "Ажилтны эрх, төлөв өөрчилсөн",
   STAFF_PASSWORD_SET: "Ажилтны нууц үг шинэчилсэн",
+  DISPUTE_OPENED: "Маргаан нээсэн",
+  DISPUTE_RESOLVED: "Маргааныг шийдвэрлэсэн",
+  DISPUTE_REJECTED: "Маргааныг үндэслэлгүй гэж хаасан",
+  DISPUTE_REOPENED: "Маргааныг дахин нээсэн",
 } as const;
 export type AuditAction = keyof typeof AUDIT_ACTIONS;
 
@@ -32,6 +36,7 @@ export const AUDIT_ENTITIES = {
   refund: "Буцаалт",
   payout: "Шилжүүлэг",
   user: "Ажилтан",
+  dispute: "Маргаан",
 } as const;
 export type AuditEntity = keyof typeof AUDIT_ENTITIES;
 

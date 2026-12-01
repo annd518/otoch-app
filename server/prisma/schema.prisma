@@ -204,6 +204,7 @@ model Order {
   offers         OrderOffer[]
   rating         NurseRating?
   payoutEntry    PayoutEntry?
+  disputes       Dispute[]
 
   @@index([childId, status])
 }
@@ -704,4 +705,63 @@ model AuditLog {
   createdAt DateTime @default(now())
 
   @@index([entity, createdAt])
+}
+
+// ---- Disputes (admin web "Маргаан"): a complaint about one order that staff
+// look into and close with a decision. Opened by staff from a call, an incident,
+// a no-show or a low rating; a refund itself still goes through order cancellation.
+enum DisputeKind {
+  NO_SHOW // the customer says they were there, or the nurse never came
+  QUALITY // how the visit was done
+  NURSE_CONDUCT
+  PAYMENT // charged twice, refund missing, ...
+  INCIDENT // something happened during the visit
+  OTHER
+}
+
+enum DisputeParty {
+  CLIENT
+  NURSE
+  STAFF
+}
+
+enum DisputeStatus {
+  OPEN
+  RESOLVED // decided in the complainant's favour or settled
+  REJECTED // looked into, no fault found
+}
+
+model Dispute {
+  id           String        @id @default(cuid())
+  orderId      String
+  kind         DisputeKind
+  raisedBy     DisputeParty
+  status       DisputeStatus @default(OPEN)
+  description  String
+  resolution   String? // the decision, required to close
+  openedById   String
+  resolvedById String?
+  resolvedAt   DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  order Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  notes DisputeNote[]
+
+  // at most one OPEN dispute per order: partial unique index in the migration
+  @@index([status, createdAt])
+  @@index([orderId])
+}
+
+// What staff found or did while looking into a dispute (calls, checks, ...).
+model DisputeNote {
+  id        String   @id @default(cuid())
+  disputeId String
+  authorId  String
+  text      String
+  createdAt DateTime @default(now())
+
+  dispute Dispute @relation(fields: [disputeId], references: [id], onDelete: Cascade)
+
+  @@index([disputeId, createdAt])
 }

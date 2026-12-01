@@ -17,6 +17,8 @@ export type Permission =
   | "catalog.view"
   | "catalog.manage"
   | "reports.view"
+  | "disputes.view"
+  | "disputes.manage"
   | "staff.manage"
   | "audit.view"
   | "legacy.manage";

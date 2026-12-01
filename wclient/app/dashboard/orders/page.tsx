@@ -1,6 +1,7 @@
 "use client";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 import api from "@/lib/api/client";
 import { getSessionUser } from "@/lib/auth/session";
 import type { SessionUser } from "@/lib/auth/session-core";
@@ -58,6 +59,7 @@ function StaffOrders() {
   const inFlight = useRef(false);
   const access = useMyAdminAccess();
   const canManage = allowed(access, "orders.manage");
+  const canOpenDispute = allowed(access, "disputes.manage");
   const load = useCallback(async (cursor?: string) => {
     try {
       const r = await api.get("/staff/orders", {
@@ -232,6 +234,16 @@ function StaffOrders() {
                 ? ` · ${selected.rating.tags.map((t) => RATING_TAG_LABEL[t] ?? t).join(", ")}`
                 : ""}
               {selected.rating.comment ? ` · “${selected.rating.comment}”` : ""}
+            </p>
+          )}
+          {canOpenDispute && selected.status !== "DRAFT" && (
+            <p>
+              <Link
+                href={`/dashboard/admin/disputes?order=${encodeURIComponent(selected.id)}`}
+                className="text-[#2D5F99] underline"
+              >
+                Энэ захиалгаар маргаан нээх
+              </Link>
             </p>
           )}
           <p>Ирэх хугацаа: {date(selected.eta)}</p>
