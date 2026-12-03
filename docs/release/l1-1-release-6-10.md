@@ -29,7 +29,7 @@
 |---|---|---|
 | Hosting: Render + Cloudflare R2 | 7 | Үнийг Render dashboard-аас шалгаж зөвшөөрнө (plan: `0.5c-512mb` web, `0.5c-1g` Postgres) |
 | App identifier, жишээ нь `mn.otoch.app` | 8, 9 | Store-д нэг удаа бүртгэгдсэн бол **солих боломжгүй** |
-| Apple Developer Program, байгууллагаар бол D-U-N-S | 8 | D-U-N-S бүртгэлтэй: Nar Sarny Gegee LLC (регистр 7327801). Apple-д яг энэ англи нэрээр бүртгүүлнэ |
+| Apple Developer Program, байгууллагаар бол D-U-N-S | 8 | D-U-N-S хүсэлт 2026-10-24-нд Apple-ийн lookup-аар гаргасан, дугаар ирээгүй. Apple Developer Support case 103024733671 (2026-11-26). Нэр: Nar Sarny Gegee LLC (регистр 7327801). Apple-д яг энэ англи нэрээр бүртгүүлнэ |
 | Google Play Developer, байгууллагаар бол D-U-N-S | 9, 10 | |
 | QPay merchant sandbox эрх | 6 | Баримтад нийтийн тест эрх **байхгүй** |
 | Нууцлалын бодлогын URL | 8, 9 | Апп эрүүл мэндийн мэдээлэл боловсруулдаг. Хоёр store хоёулаа шаардана |
