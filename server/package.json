@@ -21,7 +21,8 @@
     "db:migrate:deploy": "prisma migrate deploy",
     "content:import": "tsx scripts/import-content.ts",
     "storage:cleanup": "tsx scripts/cleanup-storage.ts",
-    "nurse:provision": "tsx scripts/provision-nurse.ts"
+    "nurse:provision": "tsx scripts/provision-nurse.ts",
+    "admin:provision": "tsx scripts/provision-admin.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

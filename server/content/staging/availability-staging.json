@@ -1,0 +1,25 @@
+{
+  "kind": "availability",
+  "version": "STAGING-ZONES-1",
+  "approvedBy": "Staging synthetic data - NOT an approved service area",
+  "approvedAt": "2026-11-29T16:00:00Z",
+  "zones": [
+    {
+      "id": "UB-STAGING",
+      "name": "Улаанбаатар (туршилт)",
+      "isActive": true,
+      "minLat": 47.82,
+      "maxLat": 48.02,
+      "minLng": 106.7,
+      "maxLng": 107.15
+    }
+  ],
+  "slots": [
+    {
+      "zoneId": "UB-STAGING",
+      "startsAt": "2027-01-04T09:00:00+08:00",
+      "endsAt": "2027-01-04T10:00:00+08:00",
+      "capacity": 1
+    }
+  ]
+}
