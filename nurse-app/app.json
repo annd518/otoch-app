@@ -76,7 +76,8 @@
           "microphonePermission": false
         }
       ],
-      "expo-status-bar"
+      "expo-status-bar",
+      "./plugins/withMavenCentralFilter"
     ],
     "experiments": {
       "typedRoutes": true,

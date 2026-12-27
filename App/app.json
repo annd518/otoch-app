@@ -68,7 +68,8 @@
         }
       ],
       "expo-secure-store",
-      "expo-sharing"
+      "expo-sharing",
+      "./plugins/withMavenCentralFilter"
     ],
     "experiments": {
       "typedRoutes": true,
